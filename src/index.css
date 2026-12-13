@@ -1,49 +1,296 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F6F1E7;
-  --color-ink: #1C1B19;
-  --color-sage: #7C8B6F;
-  --color-sepia: #9C7A54;
-  
-  --font-serif: "Playfair Display", serif;
-  --font-mono: "IBM Plex Mono", monospace;
-  --font-sans: "Playfair Display", sans-serif;
+  /* Coffee palette */
+  --color-espresso: #211612;
+  --color-roast: #352019;
+  --color-coffee: #64402d;
+  --color-caramel: #a96d42;
+  /* Accent text colours chosen so small labels clear 4.5:1 on their surface */
+  --color-ember: #c08552;
+  --color-ink-accent: #7a4526;
+  --color-crema: #d6b58b;
+  --color-porcelain: #f2e9db;
+
+  /* Type system */
+  --font-display: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  
+
   body {
-    @apply bg-ivory text-ink font-mono antialiased overflow-x-hidden;
-    /* The dot-grid texture */
-    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231c1b19' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3C/g%3E%3C/svg%3E");
-    background-attachment: fixed;
+    @apply bg-porcelain text-espresso font-sans antialiased;
+    overflow-x: hidden;
+    font-optical-sizing: auto;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-normal;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  ::selection {
+    background: var(--color-caramel);
+    color: var(--color-porcelain);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-caramel);
+    outline-offset: 4px;
+    border-radius: 1px;
+  }
+
+  /* Native cursor is replaced by the refined custom cursor on precise pointers only. */
+  @media (hover: hover) and (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor body,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor [role="button"] {
+      cursor: none;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-espresso);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-caramel) 70%, var(--color-espresso));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-caramel);
   }
 }
 
-/* Hide scrollbar for cleaner look */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  @apply bg-sage/30 rounded-full;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-sage/50;
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* One continuous canvas for the whole document. Sections sit on this
+     surface instead of painting their own rectangles, so the page reads as a
+     single printed sheet with light moving across it. */
+  .canvas-paper {
+    background-color: var(--color-porcelain);
+    background-image:
+      radial-gradient(120% 45% at 12% 2%, rgba(230, 215, 194, 0.95) 0%, rgba(242, 233, 219, 0) 62%),
+      radial-gradient(90% 35% at 92% 18%, rgba(214, 181, 139, 0.4) 0%, rgba(242, 233, 219, 0) 68%),
+      radial-gradient(80% 40% at 6% 42%, rgba(230, 215, 194, 0.75) 0%, rgba(242, 233, 219, 0) 70%),
+      radial-gradient(100% 40% at 88% 62%, rgba(169, 109, 66, 0.16) 0%, rgba(242, 233, 219, 0) 72%),
+      radial-gradient(90% 45% at 18% 84%, rgba(230, 215, 194, 0.8) 0%, rgba(242, 233, 219, 0) 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  }
+
+  .surface-roast {
+    background-color: var(--color-roast);
+    background-image:
+      radial-gradient(90% 70% at 20% 0%, rgba(100, 64, 45, 0.55) 0%, rgba(53, 32, 25, 0) 62%),
+      radial-gradient(80% 60% at 95% 90%, rgba(169, 109, 66, 0.16) 0%, rgba(53, 32, 25, 0) 60%);
+  }
+
+  .surface-espresso {
+    background-color: var(--color-espresso);
+    background-image:
+      radial-gradient(75% 60% at 78% 12%, rgba(100, 64, 45, 0.55) 0%, rgba(33, 22, 18, 0) 60%),
+      radial-gradient(60% 50% at 10% 90%, rgba(169, 109, 66, 0.12) 0%, rgba(33, 22, 18, 0) 65%);
+  }
+
+  /* Editorial animated underline */
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    transition: background-size 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-u:hover,
+  .link-u:focus-visible {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+
 }
 
-/* Custom lenis styles just in case */
-html.lenis, html.lenis body {
+@layer utilities {
+  .marquee-track {
+    animation: marquee 42s linear infinite;
+  }
+
+  .animate-steam path {
+    animation: steam 7s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  .animate-flow {
+    animation: flow 2.8s linear infinite;
+  }
+
+  .animate-flow-y {
+    animation: flow-y 2.4s linear infinite;
+  }
+
+  .animate-scroll-cue {
+    animation: scroll-cue 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+    /* Cassette reels — slow enough to read as a detail, not a spinner. */
+  .animate-reel {
+    animation: slow-spin 9s linear infinite;
+  }
+
+  /* The espresso machine's pressure needle reacts to a grind. */
+  .machine-grinding .machine-needle {
+    animation: needle-flick 0.42s ease-in-out 4;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes steam {
+  0% {
+    transform: translateY(8px) scaleX(0.92);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateY(-46px) scaleX(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes flow {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+
+@keyframes flow-y {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cup-pop {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.9) rotate(1deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes needle-flick {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(26deg);
+  }
+  65% {
+    transform: rotate(-10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
   height: auto;
 }
 .lenis.lenis-smooth {

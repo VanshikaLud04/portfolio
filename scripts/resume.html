@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vanshika Ludhani — Résumé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      :root {
+        --espresso: #211612;
+        --roast: #352019;
+        --coffee: #64402d;
+        --caramel: #a96d42;
+        --crema: #d6b58b;
+        --porcelain: #f7f1e7;
+        --ink: #2a1d18;
+        --muted: #6b564b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--porcelain);
+        color: var(--ink);
+        font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+        font-size: 8.5pt;
+        line-height: 1.3;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 10mm 11mm 9mm;
+        position: relative;
+      }
+
+      header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 8mm;
+        border-bottom: 1.4pt solid var(--espresso);
+        padding-bottom: 3mm;
+      }
+
+      h1 {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-weight: 400;
+        font-size: 26pt;
+        line-height: 0.94;
+        letter-spacing: -0.4pt;
+        margin: 0;
+      }
+
+      h1 em {
+        display: block;
+        font-style: italic;
+        color: var(--coffee);
+        font-size: 22pt;
+      }
+
+      .identity {
+        margin-top: 2mm;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 6.5pt;
+        letter-spacing: 1.3pt;
+        text-transform: uppercase;
+        color: var(--coffee);
+      }
+
+      .contact {
+        text-align: right;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 6.8pt;
+        line-height: 1.62;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .contact a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .lede {
+        margin: 3mm 0 0;
+        max-width: 178mm;
+        font-size: 8.6pt;
+        color: #46332b;
+      }
+
+      .body {
+        display: grid;
+        grid-template-columns: 1fr 63mm;
+        gap: 7mm;
+        margin-top: 4mm;
+      }
+
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 6.6pt;
+        font-weight: 500;
+        letter-spacing: 1.5pt;
+        text-transform: uppercase;
+        color: var(--caramel);
+        margin: 0 0 1.8mm;
+        padding-bottom: 1.2mm;
+        border-bottom: 0.5pt solid rgba(33, 22, 18, 0.2);
+      }
+
+      section + section {
+        margin-top: 3.5mm;
+      }
+
+      .entry {
+        margin-bottom: 3mm;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4mm;
+      }
+
+      .role {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 11.2pt;
+        line-height: 1.12;
+        color: var(--espresso);
+      }
+
+      .role span {
+        color: var(--coffee);
+        font-style: italic;
+      }
+
+      .when {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 6.2pt;
+        letter-spacing: 0.6pt;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .summary {
+        margin: 0.6mm 0 1mm;
+        font-size: 8pt;
+        color: #4c382f;
+        font-style: italic;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 3.6mm;
+      }
+
+      li {
+        margin-bottom: 0.3mm;
+        font-size: 7.85pt;
+        line-height: 1.28;
+        color: #3a2a23;
+      }
+
+      li::marker {
+        color: var(--caramel);
+      }
+
+      .stack {
+        margin-top: 0.8mm;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 6.3pt;
+        letter-spacing: 0.5pt;
+        text-transform: uppercase;
+        color: var(--coffee);
+      }
+
+      .side h2 {
+        margin-top: 0;
+      }
+
+      .skill-group {
+        margin-bottom: 2mm;
+      }
+
+      .skill-group h3 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 6.1pt;
+        letter-spacing: 1pt;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 1mm;
+        font-weight: 500;
+      }
+
+      .skill-group p {
+        margin: 0;
+        font-size: 7.7pt;
+        line-height: 1.4;
+        color: #3a2a23;
+      }
+
+      .record-item {
+        margin-bottom: 1.7mm;
+      }
+
+      .record-item h3 {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-weight: 400;
+        font-size: 9.4pt;
+        margin: 0;
+        color: var(--espresso);
+        line-height: 1.15;
+      }
+
+      .record-item p {
+        margin: 0.4mm 0 0;
+        font-size: 7.5pt;
+        color: var(--muted);
+      }
+
+      .record-item .when {
+        display: block;
+        margin-bottom: 0.5mm;
+      }
+
+      footer {
+        position: absolute;
+        left: 11mm;
+        right: 11mm;
+        bottom: 5mm;
+        display: flex;
+        justify-content: space-between;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 6.4pt;
+        letter-spacing: 1pt;
+        text-transform: uppercase;
+        color: rgba(100, 64, 45, 0.65);
+        border-top: 0.5pt solid rgba(33, 22, 18, 0.16);
+        padding-top: 2mm;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div>
+          <h1>Vanshika <em>Ludhani</em></h1>
+          <div class="identity">Backend engineering · Distributed systems · LLM infrastructure</div>
+        </div>
+        <div class="contact">
+          <div><a href="mailto:vanshikaludani2004@mail.com">vanshikaludani2004@mail.com</a></div>
+          <div><a href="https://github.com/VanshikaLud04">github.com/VanshikaLud04</a></div>
+          <div><a href="https://www.linkedin.com/in/vanshika-ludhani-1a7a5a1a5/">linkedin.com/in/vanshika-ludhani</a></div>
+          <div>Jamshedpur, India</div>
+        </div>
+      </header>
+
+      <p class="lede">
+        Electrical Engineering undergraduate at NIT Jamshedpur building backend infrastructure and
+        LLM systems: asynchronous pipelines, queues, caches and the correctness questions underneath
+        them — validated by load tests and evaluation harnesses rather than assertions.
+      </p>
+
+      <div class="body">
+        <div class="main">
+          <section>
+            <h2>Experience</h2>
+
+            <div class="entry">
+              <div class="entry-head">
+                <div class="role">Open Source Software Engineering Contributor <span>· Cordum</span></div>
+                <div class="when">April 2026</div>
+              </div>
+              <p class="summary">Policy enforcement for agent execution, rebuilt around an asynchronous approval pipeline.</p>
+              <ul>
+                <li>Redesigned policy enforcement by replacing synchronous HTTP checks with an asynchronous job pipeline, removing blocking evaluation from the execution path.</li>
+                <li>Developed <strong>cordum-langchain-guard</strong>, a Python sidecar implementing asynchronous approval workflows for LLM policy evaluation.</li>
+                <li>Implemented deterministic 403 policy-denial handling and real-time execution routing.</li>
+                <li>Contributed a merged pull request with 26/26 passing integration tests.</li>
+              </ul>
+              <div class="stack">github.com/cordum-io/cordum-packs/pull/264</div>
+            </div>
+
+            <div class="entry">
+              <div class="entry-head">
+                <div class="role">Research Intern <span>· NIT Jamshedpur &amp; IIT Guwahati</span></div>
+                <div class="when">Jun 2025 — Apr 2026</div>
+              </div>
+              <p class="summary">Simulation infrastructure for underwater autonomy experiments in the ArduPilot ecosystem.</p>
+              <ul>
+                <li>Developed and validated 20+ Python and C++ simulation pipelines for ArduSub ROV/AUV testing.</li>
+                <li>Integrated OpenCV vision modules into the simulation stack for underwater feature tracking and target detection.</li>
+                <li>Integrated ArduPilot SITL environments to simulate hardware telemetry without physical vehicles.</li>
+                <li>Logged and analysed video-feed latency across trial phases to guide compute optimisation.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section>
+            <h2>Selected Projects</h2>
+
+            <div class="entry">
+              <div class="role">LLM Cost Guard — AI gateway &amp; token-budget enforcement</div>
+              <ul>
+                <li>Centralised token-budget enforcement, provider abstraction and request-level rate limiting behind one FastAPI gateway.</li>
+                <li>Implemented atomic Redis token reservation before provider invocation, preventing duplicate budget consumption under concurrent requests (0.63 ms overhead).</li>
+                <li>Moved persistence and accounting onto a RabbitMQ / Celery pipeline to keep latency-sensitive handling away from database I/O.</li>
+                <li>Validated policy enforcement across a Locust load test of 7,100+ requests at 110 ms p95 latency.</li>
+              </ul>
+              <div class="stack">FastAPI · PostgreSQL · Redis · Celery · RabbitMQ · Docker</div>
+            </div>
+
+            <div class="entry">
+              <div class="role">RagBench — retrieval evaluation platform</div>
+              <ul>
+                <li>Full-stack RAG benchmarking platform: React and Node.js client, FastAPI and ChromaDB retrieval, MongoDB run history.</li>
+                <li>Improved generation faithfulness from 69.6% to 92.5% with hybrid search (dense embeddings + BM25) and an automated LLM-as-a-judge retry loop.</li>
+                <li>Built an evaluation engine scoring context precision, recall and answer relevancy across local and cloud models.</li>
+              </ul>
+              <div class="stack">React · Node.js · FastAPI · MongoDB · ChromaDB</div>
+            </div>
+
+            <div class="entry">
+              <div class="role">Focus Lock — real-time distraction detection</div>
+              <ul>
+                <li>Threaded camera and inference pipeline with lock-safe queues, isolating ML inference from the UI event loop for non-blocking macOS lock-outs.</li>
+                <li>Fused YOLOv8n object detection with MediaPipe head-pose estimation for 97.2% distraction recall at &lt;30 ms end-to-end latency.</li>
+                <li>Added entropy-based adaptive frame sampling, cutting inference work by 93% during idle periods (5 FPS → ≈0.33 FPS).</li>
+                <li>Built event-driven telemetry and session analytics over Redis-backed idempotency caching.</li>
+              </ul>
+              <div class="stack">Python · YOLOv8n · OpenCV · MediaPipe · Flask-SocketIO</div>
+            </div>
+
+            <div class="entry">
+              <div class="role">Vectorised Neural Network from scratch</div>
+              <ul>
+                <li>Three-layer MLP in pure NumPy — forward pass, cross-entropy and backpropagation derived as matrix operations, no autograd library.</li>
+                <li>93.61% test accuracy on sklearn digits after 1,000 epochs; training loss 2.30 → 0.18.</li>
+              </ul>
+              <div class="stack">Python 3 · NumPy · Linear algebra · scikit-learn</div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side">
+          <section>
+            <h2>Technical Toolkit</h2>
+
+            <div class="skill-group">
+              <h3>Languages</h3>
+              <p>Python, C++, C, SQL, JavaScript</p>
+            </div>
+            <div class="skill-group">
+              <h3>Backend &amp; distributed systems</h3>
+              <p>FastAPI, Celery, RabbitMQ, AsyncIO, event-driven architecture, REST APIs</p>
+            </div>
+            <div class="skill-group">
+              <h3>Infrastructure</h3>
+              <p>Docker, Kubernetes, AWS, OpenTelemetry, GitHub Actions, Linux</p>
+            </div>
+            <div class="skill-group">
+              <h3>Databases &amp; caching</h3>
+              <p>PostgreSQL, Redis, SQLite, pgvector, ChromaDB</p>
+            </div>
+            <div class="skill-group">
+              <h3>LLM systems</h3>
+              <p>LiteLLM, RAG, hybrid search, LLM evaluation, vector search</p>
+            </div>
+            <div class="skill-group">
+              <h3>Engineering</h3>
+              <p>System design, OOP, data structures &amp; algorithms, operating systems</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Education</h2>
+            <div class="record-item">
+              <span class="when">Expected May 2028</span>
+              <h3>National Institute of Technology Jamshedpur</h3>
+              <p>B.Tech, Electrical Engineering</p>
+            </div>
+            <div class="record-item">
+              <span class="when">Completed 2023</span>
+              <h3>Cambridge Court High School, Jaipur</h3>
+              <p>Class XII — 90% · Class X — 96.4% (Science)</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Recognition</h2>
+            <div class="record-item">
+              <h3>National Finalist — MeitY SWAYAAN</h3>
+              <p>Autonomous drone vision pipeline (YOLO) at 85% detection accuracy.</p>
+            </div>
+            <div class="record-item">
+              <h3>Top 30 of 441 — HackOdisha 2025</h3>
+              <p>VeriChain, a Java and blockchain credential verification platform.</p>
+            </div>
+            <div class="record-item">
+              <h3>2nd Position — ElectroHack '25</h3>
+              <p>Hardware–software integration, 200+ participants.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer>
+        <span>Vanshika Ludhani — Résumé</span>
+        <span>Portfolio: vanshikaludhaniportfolio.netlify.app</span>
+      </footer>
+    </div>
+  </body>
+</html>

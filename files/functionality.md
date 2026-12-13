@@ -25,7 +25,7 @@
 
 ### Projects — "File Rail"
 - Styled as a stack of file/tab panels (see design.md), not a plain grid — matches the archive concept.
-- Four projects to display: LLM-Cost-Guard, Focus Lock, RagBench, Vectorized Neural Network from Scratch.
+- Four projects to display: LLM-Cost-Guard, Focus Lock, RAGOS, Vectorized Neural Network from Scratch.
 - Each "file" needs: mono-label tag (e.g. `FILE_01 // LLM-COST-GUARD`), title, short description, tech-stack pills, key metric callouts (e.g. "p95 110ms," "97.2% recall"), GitHub link.
 - Click/tap opens the file to full detail (bullets from content.md); collapses back on close.
 - Filtering: not needed at 4 projects — skip for v1.

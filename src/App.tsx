@@ -1,49 +1,65 @@
-import React, { useEffect } from 'react';
-import Lenis from 'lenis';
-import './index.css';
-import Navbar from './components/layout/Navbar';
-import Hero from './components/sections/Hero';
-import About from './components/sections/About';
-import Skills from './components/sections/Skills';
-import Projects from './components/sections/Projects';
-import Experience from './components/sections/Experience';
-import Contact from './components/sections/Contact';
-import CursorTrail from './components/ui/CursorGlow';
-import AmbientParticles from './components/ui/AmbientParticles';
+import React, { useEffect } from "react";
+import Lenis from "lenis";
+import "./index.css";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import Hero from "./components/sections/Hero";
+import About from "./components/sections/About";
+import Projects from "./components/sections/Projects";
+import Experience from "./components/sections/Experience";
+import Record from "./components/sections/Record";
+import Skills from "./components/sections/Skills";
+import Contact from "./components/sections/Contact";
+import CustomCursor from "./components/ui/CustomCursor";
+import ScrollRail from "./components/ui/ScrollRail";
+import { Grain } from "./components/ui/Texture";
+import { setLenis } from "./lib/scroll";
 
 const App: React.FC = () => {
   useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // One smooth-scroll implementation for the whole page.
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+      duration: reduce ? 0.1 : 1.15,
+      smoothWheel: !reduce,
+      touchMultiplier: 1.6,
     });
+    setLenis(lenis);
 
-    function raf(time: number) {
+    let frame = 0;
+    const raf = (time: number) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+      frame = requestAnimationFrame(raf);
+    };
+    frame = requestAnimationFrame(raf);
 
-    requestAnimationFrame(raf);
-
-    return () => lenis.destroy();
+    return () => {
+      cancelAnimationFrame(frame);
+      setLenis(null);
+      lenis.destroy();
+    };
   }, []);
 
   return (
-    <div className="relative min-h-screen selection:bg-sage/30 selection:text-ink">
-      <AmbientParticles />
-      <CursorTrail />
-      {/* Book Index Navigation */}
+    <div className="relative min-h-screen">
+      <Grain />
+      <CustomCursor />
+      <ScrollRail />
+
       <Navbar />
 
-      <main className="pl-[5%] pr-[5%] md:pl-[200px] md:pr-[10%] w-full max-w-7xl mx-auto">
+      <main id="main" className="canvas-paper">
         <Hero />
         <About />
-        <Skills />
         <Projects />
         <Experience />
+        <Record />
+        <Skills />
         <Contact />
       </main>
+
+      <Footer />
     </div>
   );
 };

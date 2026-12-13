@@ -1,21 +1,21 @@
-# Vanshika Ludhani — Portfolio 
+# Vanshika Ludhani — Portfolio
 
-A sleek, animated, and performant developer portfolio showcasing my work in Backend Systems, AI/CV, and full-stack development.
+An editorial, coffee-themed developer portfolio for backend systems, distributed systems and LLM infrastructure work.
 
 ## 🚀 Live Demo
 https://vanshikaludhaniportfolio.netlify.app/
 ## 🛠️ Tech Stack
 * **Framework**: React 19 + TypeScript
 * **Bundler**: Vite
-* **Animations**: Framer Motion (Scroll animations, magnetic buttons, hover interactions)
-* **Styling**: Vanilla CSS (CSS Variables, Flexbox/Grid, Responsive Design)
-* **Icons**: Lucide React & Custom SVGs
+* **Animations**: Framer Motion (scroll reveals, parallax, magnetic buttons)
+* **Styling**: Tailwind CSS v4 with custom design tokens
+* **Icons**: Custom inline SVGs
 
 ## ✨ Features
-* **Magnetic Buttons & Custom Cursor**: Smooth, physics-based interactions that follow the cursor.
-* **Animated File Archive**: Project section built like a tech-themed file explorer with accordion drops.
-* **Fully Responsive**: Adapts seamlessly from ultra-wide desktops to mobile screens.
-* **Dark-Mode Native**: Sleek, high-contrast dark aesthetic with vibrant gradient accents.
+* **One continuous canvas**: paper-toned middle sections between a dark cover and a dark close.
+* **Case studies**: each project opens a panel with the problem, the built system, a flow diagram and the measured result.
+* **Small details**: bean cursor, coffee stains, a playable cassette and a cup of coffee poured on click.
+* **Fully responsive**: layouts for phones from 320 px wide up to wide desktops.
 
 ## ⚙️ Running Locally
 1. Clone the repository

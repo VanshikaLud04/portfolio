@@ -48,8 +48,8 @@
 - Adaptive sampling engine using frame-difference entropy — **93% reduction** in CPU overhead during idle states.
 - Redis-backed idempotency caching layer (~2ms overhead) for session state integrity across UI transitions.
 
-### RagBench — Full-Stack RAG Platform
-*React, Node.js, FastAPI, MongoDB, ChromaDB* · [Source Code](https://github.com/VanshikaLud04/ragbench)
+### RAGOS — Full-Stack RAG Platform
+*React, Node.js, FastAPI, MongoDB, ChromaDB* · [Source Code](https://github.com/VanshikaLud04/Rag-bench)
 - Full-stack app for benchmarking multiple LLMs.
 - Improved generation faithfulness from **69.6% to 92.5%** via Hybrid Search (dense embeddings + sparse BM25) and an automated LLM-as-a-judge retry mechanism.
 - Custom evaluation engine benchmarking context precision, recall, and answer relevancy across local and cloud models.

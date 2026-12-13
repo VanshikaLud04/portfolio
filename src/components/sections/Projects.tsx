@@ -1,196 +1,271 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { projects } from '../../content/data';
+import React, { useState } from "react";
+import { projects } from "../../content/data";
+import type { Project } from "../../content/data";
+import Reveal from "../ui/Reveal";
+import SectionMarker from "../ui/SectionMarker";
+import Icon from "../ui/Icon";
+import Magnetic from "../ui/Magnetic";
+import { CoffeeRing } from "../ui/Texture";
+import ProjectCaseStudy from "../projects/ProjectCaseStudy";
+import Parallax from "../ui/Parallax";
 
-// --- Custom Flowchart Components ---
+const ProjectBlock: React.FC<{
+  project: Project;
+  flipped: boolean;
+  onOpen: (project: Project) => void;
+}> = ({ project, flipped, onOpen }) => {
+  const stages = project.diagram === "cost-guard"
+    ? ["Request", "Reserve", "Provider", "Persist"]
+    : project.diagram === "ragbench"
+      ? ["Query", "Hybrid", "Generate", "Judge"]
+      : project.diagram === "focus-lock"
+        ? ["Capture", "Gate", "Detect", "Respond"]
+        : ["Input 64", "ReLU 16", "Softmax 10", "SGD"];
 
-const FlowchartArrow: React.FC = () => (
-  <div className="flex-1 h-px bg-ink/20 relative min-w-[20px] mx-2 my-auto">
-    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 border-t border-r border-ink/40 rotate-45" />
-    <motion.div
-      initial={{ x: '-100%', opacity: 0 }}
-      whileInView={{ x: '100%', opacity: [0, 1, 0] }}
-      transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-      className="absolute top-1/2 -translate-y-1/2 w-4 h-1 bg-sage rounded-full blur-[1px]"
-    />
-  </div>
-);
+  return (
+    <article
+      className="group/p relative border-t border-espresso/12 pt-10 first:border-t-0 first:pt-0 sm:pt-14"
+      aria-labelledby={`${project.slug}-title`}
+    >
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* ——— Editorial column ——— */}
+        <div className={`lg:col-span-6 xl:col-span-5 ${flipped ? "lg:order-2 lg:col-start-7" : ""}`}>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[10px] tracking-[0.24em] text-ink-accent">{project.index}</span>
+            <span className="h-px w-6 bg-caramel/50" aria-hidden="true" />
+            <span className="eyebrow text-coffee/85">{project.kicker}</span>
+          </div>
 
-const FlowchartNode: React.FC<{ label: string }> = ({ label }) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 10 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5 }}
-    viewport={{ once: true, margin: "-10%" }}
-    className="px-4 py-2 border border-ink/20 rounded-sm bg-ivory font-mono text-xs tracking-wider text-ink/80 text-center shadow-sm"
-  >
-    {label}
-  </motion.div>
-);
+          <h3
+            id={`${project.slug}-title`}
+            className="mt-4 origin-left font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-[0.92] tracking-[-0.02em] text-espresso transition-transform duration-500 motion-safe:group-hover/p:scale-[1.02]"
+          >
+            {project.name}
+          </h3>
 
-const FlowchartDiagram: React.FC<{ slug: string }> = ({ slug }) => {
-  if (slug === 'llm-cost-guard') {
-    return (
-      <div className="flex flex-wrap items-center justify-start gap-y-8 w-full max-w-2xl mt-12 mb-8 relative p-8 border border-ink/5 rounded bg-white/30 backdrop-blur-sm">
-        {/* Margin Note */}
-        <div className="absolute -right-8 -top-8 font-serif text-sm text-sepia rotate-2 opacity-80 max-w-[120px]">
-          <span className="block border-b border-sepia/30 pb-1 mb-1">Atomic Reservation</span>
-          no double charging!
+          <p className="mt-3 max-w-md font-display text-[clamp(1.15rem,2vw,1.5rem)] italic leading-snug text-coffee">
+            {project.tagline}
+          </p>
+
+          <p className="mt-5 max-w-md text-[14px] leading-relaxed text-espresso/70">{project.problem}</p>
+
+          <dl className="mt-7 flex flex-col gap-2.5 border-y border-espresso/12 py-4 sm:grid sm:grid-cols-3 sm:gap-3">
+            {project.metrics.slice(0, 3).map((metric) => (
+              <div key={metric.label} className="flex items-baseline justify-between gap-4 sm:block">
+                <dt className="font-mono text-[8px] uppercase leading-tight tracking-[0.14em] text-espresso/70">
+                  {metric.label}
+                </dt>
+                <dd className="shrink-0 font-display text-[clamp(1rem,1.9vw,1.4rem)] leading-none text-espresso sm:mt-1.5">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <ul className="mt-5 flex flex-wrap gap-1.5">
+            {project.stack.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-espresso/15 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-espresso/70"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => onOpen(project)}
+                data-cursor="Open case study"
+                aria-haspopup="dialog"
+                className="group flex items-center gap-3 rounded-full bg-espresso px-5 py-3 font-mono text-[9.5px] uppercase tracking-[0.18em] text-porcelain transition-[transform,background-color] duration-300 hover:bg-coffee motion-safe:group-hover/p:translate-x-1"
+              >
+                Read case study
+                <Icon
+                  name="arrow-up-right"
+                  size={13}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </button>
+            </Magnetic>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-espresso/70 transition-colors hover:text-espresso"
+            >
+              <Icon name="github" size={13} />
+              <span className="link-u">Source</span>
+            </a>
+          </div>
         </div>
 
-        <FlowchartNode label="Request" />
-        <FlowchartArrow />
-        <FlowchartNode label="Policy" />
-        <FlowchartArrow />
-        <FlowchartNode label="Router" />
-        <FlowchartArrow />
-        <FlowchartNode label="Provider" />
-        <FlowchartArrow />
-        <FlowchartNode label="Cache" />
-      </div>
-    );
-  }
+        {/* ——— The system in four stages, drawn as a signal path ——— */}
+        <div className={`lg:col-span-6 xl:col-span-7 ${flipped ? "lg:order-1 lg:col-start-1" : ""}`}>
+          <div className="relative overflow-hidden rounded-sm bg-espresso p-5 text-crema shadow-[0_30px_60px_-45px_rgba(33,22,18,0.9)] sm:p-7">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full border border-crema/10"
+            />
 
-  if (slug === 'ragbench') {
-    return (
-      <div className="flex flex-wrap items-center justify-start gap-y-8 w-full max-w-3xl mt-12 mb-8 relative p-8 border border-ink/5 rounded bg-white/30 backdrop-blur-sm">
-        {/* Margin Note */}
-        <div className="absolute -left-12 bottom-0 font-serif text-sm text-sepia -rotate-3 opacity-80 max-w-[140px]">
-          <span className="block border-b border-sepia/30 pb-1 mb-1">Semantic Cache</span>
-          bypasses LLM compute
+            <div className="flex items-center justify-between gap-4">
+              <span className="eyebrow text-crema/70">System flow</span>
+              <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-crema/70">
+                {project.stack[0]}
+              </span>
+            </div>
+
+            <div className="mt-7 flex flex-col sm:flex-row sm:items-start">
+              {stages.map((stage, index) => (
+                <React.Fragment key={stage}>
+                  <div className="flex flex-1 items-center gap-3 sm:flex-col sm:gap-2 sm:text-center">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-crema/30 font-mono text-[9px] text-ember">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-crema/85">
+                      {stage}
+                    </span>
+                  </div>
+                  {index < stages.length - 1 && (
+                    <span aria-hidden="true" className="relative ml-4 h-6 w-px bg-crema/20 sm:hidden">
+                      <span className="animate-flow-y absolute left-1/2 top-0 h-2 w-px -translate-x-1/2 bg-caramel motion-safe:group-hover/p:[animation-duration:1.3s]" />
+                    </span>
+                  )}
+                  {index < stages.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="relative mt-4 hidden h-px flex-1 bg-crema/20 sm:block"
+                    >
+                      <span className="animate-flow absolute left-0 top-1/2 h-px w-3 -translate-y-1/2 bg-caramel motion-safe:group-hover/p:[animation-duration:1.3s]" />
+                    </span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-crema/15 pt-4">
+              <span className="font-mono text-[8px] uppercase leading-relaxed tracking-[0.14em] text-crema/70">
+                {project.stack.join(" · ")}
+              </span>
+              <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-ember">
+                {project.metrics[0]?.value} {project.metrics[0]?.label}
+              </span>
+            </div>
+          </div>
         </div>
-
-        <FlowchartNode label="Query" />
-        <FlowchartArrow />
-        <div className="flex flex-col gap-2">
-          <FlowchartNode label="BM25" />
-          <FlowchartNode label="Dense Search" />
-        </div>
-        <FlowchartArrow />
-        <FlowchartNode label="RRF" />
-        <FlowchartArrow />
-        <FlowchartNode label="Cross-Encoder" />
-        <FlowchartArrow />
-        <FlowchartNode label="LLM" />
-        <FlowchartArrow />
-        <FlowchartNode label="Answer" />
       </div>
-    );
-  }
-
-  if (slug === 'focus-lock') {
-    return (
-      <div className="flex flex-wrap items-center justify-start gap-y-8 w-full max-w-3xl mt-12 mb-8 relative p-8 border border-ink/5 rounded bg-white/30 backdrop-blur-sm">
-        <FlowchartNode label="Camera" />
-        <FlowchartArrow />
-        <FlowchartNode label="Frames" />
-        <FlowchartArrow />
-        <FlowchartNode label="YOLO" />
-        <FlowchartArrow />
-        <FlowchartNode label="Event Bus" />
-        <FlowchartArrow />
-        <FlowchartNode label="Analytics" />
-        <FlowchartArrow />
-        <FlowchartNode label="Dashboard" />
-      </div>
-    );
-  }
-
-  return null;
+    </article>
+  );
 };
 
-// --- Main Component ---
-
 const Projects: React.FC = () => {
+  const [open, setOpen] = useState<Project | null>(null);
+  const featured = projects.filter((project) => project.featured);
+  const note = projects.find((project) => !project.featured);
+
   return (
-    <section 
-      id="projects" 
-      className="min-h-screen py-32 flex flex-col justify-start relative border-t border-ink/10"
-    >
-      <div className="absolute top-8 left-0">
-        <span className="font-mono text-xs text-sage tracking-widest uppercase">03 — Selected Work</span>
-      </div>
+    <section id="projects" className="relative pb-10 pt-20 sm:pb-12 sm:pt-28 lg:pb-14 lg:pt-32">
+      <div className="relative mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <Reveal>
+          <SectionMarker index="02" label="Selected work" />
+        </Reveal>
 
-      <div className="flex flex-col gap-48 mt-24">
-        {projects.map((project, idx) => {
-          // Exclude the NumPy one from the detailed flowcharts if it doesn't have one, just show it minimally.
-          const hasDiagram = ['llm-cost-guard', 'ragbench', 'focus-lock'].includes(project.slug);
-          
-          return (
-            <motion.div 
-              key={project.id} 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative w-full max-w-5xl mx-auto group perspective-[1000px]"
-            >
-              {/* Massive Translucent Number */}
-              <div className="absolute -top-32 -left-16 text-[20rem] font-serif font-bold text-ink/[0.03] select-none pointer-events-none z-0">
-                0{idx + 1}
-              </div>
+        <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-10 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-8">
+            <Parallax distance={20}>
+              <h2 className="font-display text-[clamp(2.6rem,6.4vw,5.2rem)] leading-[0.9] tracking-[-0.025em] text-espresso">
+                Systems built to
+                <br />
+                <em className="text-coffee">survive the load.</em>
+              </h2>
+            </Parallax>
+          </Reveal>
+          <Reveal delay={0.12} className="lg:col-span-4 lg:pb-3">
+            <p className="max-w-sm text-[14px] leading-relaxed text-espresso/65">
+              Each project below is presented with the problem it answers, the part I actually
+              built and the measurement that justified it. Open a case study for the full system
+              flow.
+            </p>
+          </Reveal>
+        </div>
 
-              <motion.div 
-                whileHover={{ rotateX: 1, rotateY: -1, y: -4, scale: 1.005 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start p-8 -m-8 rounded-xl hover:bg-white/10 hover:shadow-[0_10px_40px_rgba(28,27,25,0.03)]"
-              >
-                {/* Title & Metrics */}
-                <div className="lg:col-span-5 flex flex-col">
-                  <a href={project.link} target="_blank" rel="noreferrer" className="block w-fit">
-                    <h3 className="text-4xl md:text-5xl font-serif text-ink mb-4 hover:text-sage transition-colors">
-                      {project.title}
-                    </h3>
-                  </a>
-                  
-                  {/* Hover-Reveal Metrics */}
-                  <div className="h-6 overflow-hidden mb-8">
-                    <div className="font-mono text-xs uppercase tracking-widest text-sage flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-4 group-hover:translate-y-0">
-                      {project.metrics.map((m, i) => (
-                        <React.Fragment key={i}>
-                          <span>{m}</span>
-                          {i < project.metrics.length - 1 && <span className="text-ink/20">·</span>}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  </div>
+        <div className="relative mt-14 flex flex-col gap-14 sm:mt-20 sm:gap-20">
+          {featured.map((project, index) => (
+            <ProjectBlock
+              key={project.slug}
+              project={project}
+              flipped={index % 2 === 1}
+              onOpen={setOpen}
+            />
+          ))}
+        </div>
 
-                  <p className="font-serif text-[19px] leading-relaxed text-ink mb-6">
-                    {project.subtitle}
-                  </p>
-
-                  <a 
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-block font-mono text-xs tracking-widest uppercase text-ink border-b border-ink/20 pb-1 hover:border-sage hover:text-sage transition-all w-fit"
-                  >
-                    View Repository ↗
-                  </a>
-                </div>
-
-                {/* Content & Diagram */}
+        {/* ——— Field note: the smallest project, treated as a notebook entry ——— */}
+        {note && (
+          <Reveal className="mt-16 sm:mt-24">
+            <div className="relative overflow-hidden rounded-sm bg-espresso px-5 py-9 text-crema sm:px-9 sm:py-11">
+              <CoffeeRing
+                className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 text-caramel"
+                opacity={0.3}
+                rotate={-8}
+              />
+              <div className="relative grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7">
-                  <p className="font-serif text-[19px] leading-relaxed text-ink mb-8" dangerouslySetInnerHTML={{ __html: project.bullets[0] }} />
-                  
-                  {hasDiagram && (
-                    <FlowchartDiagram slug={project.slug} />
-                  )}
-
-                  <ul className="flex flex-col gap-4 mt-8">
-                    {project.bullets.slice(1).map((bullet, i) => (
-                      <li key={i} className="font-serif text-[18px] leading-relaxed text-ink/90 flex gap-4">
-                        <span className="text-sage/60 mt-1.5">•</span>
-                        <span dangerouslySetInnerHTML={{ __html: bullet }} />
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-[10px] tracking-[0.24em] text-ember">{note.index}</span>
+                    <span className="h-px w-6 bg-caramel/50" aria-hidden="true" />
+                    <span className="eyebrow text-crema/70">{note.kicker}</span>
+                  </div>
+                  <h3 className="mt-3 font-display text-[clamp(1.9rem,4vw,2.9rem)] leading-tight text-crema">
+                    {note.name}
+                  </h3>
+                  <p className="mt-2 max-w-lg font-display text-[1.05rem] italic leading-snug text-crema/70">
+                    {note.tagline}
+                  </p>
+                  <p className="mt-3 max-w-lg text-[13px] leading-relaxed text-crema/70">{note.problem}</p>
                 </div>
-              </motion.div>
-            </motion.div>
-          );
-        })}
+                <div className="lg:col-span-5">
+                  <dl className="grid grid-cols-2 gap-4 border-l border-crema/20 pl-5">
+                    {note.metrics.map((metric) => (
+                      <div key={metric.label}>
+                        <dt className="font-mono text-[8px] uppercase leading-tight tracking-[0.14em] text-crema/70">
+                          {metric.label}
+                        </dt>
+                        <dd className="mt-1.5 font-display text-[1.35rem] leading-none text-crema">{metric.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-5 flex flex-wrap items-center gap-4 pl-5">
+                    <button
+                      type="button"
+                      onClick={() => setOpen(note)}
+                      aria-haspopup="dialog"
+                      className="group flex items-center gap-2.5 rounded-full border border-crema/30 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.18em] text-crema transition-colors hover:border-ember hover:bg-ember hover:text-espresso"
+                    >
+                      Read the note
+                      <Icon name="arrow-up-right" size={12} />
+                    </button>
+                    <a
+                      href={note.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-crema/70 transition-colors hover:text-crema"
+                    >
+                      <Icon name="github" size={12} />
+                      <span className="link-u">Source</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        )}
+
       </div>
+
+      <ProjectCaseStudy project={open} onClose={() => setOpen(null)} />
     </section>
   );
 };

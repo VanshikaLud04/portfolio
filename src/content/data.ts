@@ -1,123 +1,228 @@
 export const profile = {
   name: "Vanshika Ludhani",
-  title: "B.Tech Student | AI Systems & Backend Engineering",
-  tagline: "Building distributed backends and computer-vision systems that hold up under load.",
-  bio: "B.Tech Electrical Engineering student at NIT Jamshedpur, building backend infrastructure (FastAPI, Celery, distributed queues) and computer-vision systems (YOLOv8, OpenCV, MediaPipe). Open-source contributor to AI governance tooling; former research intern working on ArduPilot ROV/AUV simulation pipelines.",
+  identity: "Backend Engineering · Distributed Systems · LLM Infrastructure",
+  headline: "I build the systems behind intelligent products.",
+  supporting:
+    "Backend infrastructure, distributed workflows and LLM systems — engineered with curiosity and measured with evidence.",
   location: "Jamshedpur, India",
-  email: "2024ugee084@nitjsr.ac.in",
+  email: "vanshikaludani2004@mail.com",
+  resume: "/Vanshika-Ludhani-Resume.pdf",
   links: {
-    linkedin: "https://www.linkedin.com/in/vanshika-ludhani-1a7a5a1a5/",
     github: "https://github.com/VanshikaLud04",
+    linkedin: "https://www.linkedin.com/in/vanshika-ludhani-1a7a5a1a5/",
   },
 };
 
-export const skills = [
-  { category: "Software Engineering", items: ["System Design", "Distributed Systems", "Concurrency", "Event-Driven Architecture", "AsyncIO", "OOP"] },
-  { category: "AI Systems", items: ["Generative AI", "Retrieval-Augmented Generation (RAG)", "Information Retrieval", "Hybrid Retrieval", "Computer Vision"] },
-  { category: "Backend", items: ["FastAPI", "Docker", "RabbitMQ", "Celery", "OpenTelemetry"] },
-  { category: "Databases", items: ["PostgreSQL", "Redis", "SQLite", "ChromaDB", "PGVector"] },
-  { category: "Languages", items: ["Python", "C++", "C", "JavaScript", "SQL"] },
+export type Metric = {
+  value: string;
+  label: string;
+  note?: string;
+};
+
+export type DiagramKind = "cost-guard" | "ragbench" | "focus-lock" | "numpy";
+
+export type Project = {
+  index: string;
+  slug: string;
+  name: string;
+  kicker: string;
+  tagline: string;
+  problem: string;
+  approach: string[];
+  stack: string[];
+  metrics: Metric[];
+  evidence?: string[];
+  link: string;
+  diagram: DiagramKind;
+  featured: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    index: "01",
+    slug: "llm-cost-guard",
+    name: "LLM Cost Guard",
+    kicker: "AI gateway / token-budget enforcement",
+    tagline: "One controlled gateway in front of every model call.",
+    problem:
+      "Multi-provider LLM applications leak money at the seams: budgets are enforced per service, concurrent requests double-spend the same tokens, and persistence work competes with the request that is waiting on a model.",
+    approach: [
+      "Built an AI gateway that centralises token-budget enforcement, provider abstraction and request-level rate limiting behind one FastAPI surface.",
+      "Implemented atomic token reservation in Redis before provider invocation, so concurrent requests cannot consume the same budget twice.",
+      "Defined a common provider interface for pluggable routing across OpenAI, Anthropic and Groq without leaking provider specifics into request handling.",
+      "Moved persistence and accounting onto a RabbitMQ / Celery pipeline, keeping latency-sensitive API handling separate from background work.",
+      "Validated policy enforcement under a load test of 7,100+ requests.",
+    ],
+    stack: ["FastAPI", "PostgreSQL", "Redis", "Celery", "RabbitMQ", "Docker"],
+    metrics: [
+      {
+        value: "7,100+",
+        label: "requests in load test",
+        note: "Locust test volume validated through the gateway — not a throughput-per-second claim.",
+      },
+      {
+        value: "110 ms",
+        label: "p95 latency",
+        note: "Measured across the 7,100+ request load test.",
+      },
+      {
+        value: "0.63 ms",
+        label: "Redis idempotency overhead",
+        note: "Atomic reservation happens before the provider call to prevent duplicate budget consumption.",
+      },
+    ],
+    link: "https://github.com/VanshikaLud04/llm-cost-guard",
+    diagram: "cost-guard",
+    featured: true,
+  },
+  {
+    index: "02",
+    slug: "ragos",
+    name: "RAGOS",
+    kicker: "Retrieval evaluation platform",
+    tagline: "Retrieval quality is a measurement problem, not a guessing game.",
+    problem:
+      "RAG answers fail quietly. A pipeline can look fine in a demo and still retrieve the wrong passage, so any improvement has to be measured against the same questions, the same metrics and the same judge — across local and hosted models.",
+    approach: [
+      "Built a full-stack RAG benchmarking platform: React and Node.js on the surface, FastAPI and ChromaDB for retrieval, MongoDB for run history.",
+      "Replaced single-mode retrieval with hybrid search — dense embeddings plus sparse BM25 — so exact terms and semantic matches both survive.",
+      "Added an automated LLM-as-a-judge retry loop that re-asks when a generated answer fails the faithfulness check.",
+      "Wrote a custom evaluation engine scoring context precision, recall and answer relevancy across local and cloud models.",
+      "Raised generation faithfulness from 69.6% to 92.5% and kept the evaluation harness reproducible.",
+    ],
+    stack: ["React", "Node.js", "FastAPI", "MongoDB", "ChromaDB"],
+    metrics: [
+      {
+        value: "69.6 → 92.5%",
+        label: "generation faithfulness",
+        note: "Measured by the platform's own evaluation engine after hybrid search and judge retries.",
+      },
+      { value: "Hybrid", label: "dense + BM25 retrieval" },
+      { value: "3", label: "evaluated metrics", note: "Context precision, context recall and answer relevancy." },
+    ],
+    evidence: [
+      "Same question set and judge used for every model and retrieval configuration compared.",
+      "Retrieval and generation are scored separately so a failure can be attributed to one stage.",
+    ],
+    link: "https://github.com/VanshikaLud04/Rag-bench",
+    diagram: "ragbench",
+    featured: true,
+  },
+  {
+    index: "03",
+    slug: "focus-lock",
+    name: "Focus Lock",
+    kicker: "Real-time distraction detection",
+    tagline: "A camera pipeline that notices distraction, then gets out of the way.",
+    problem:
+      "Always-on webcam inference burns CPU for nothing when a person is sitting still and focused. A useful attention system has to detect distraction reliably, stay under a tight latency budget and stop paying for frames it does not need.",
+    approach: [
+      "Combined YOLOv8n object detection with MediaPipe head-pose estimation so distraction is inferred from both objects and posture.",
+      "Built an entropy-based adaptive frame sampler that drops inference frequency when the scene is idle and raises it again when motion returns.",
+      "Designed a threaded camera and inference pipeline with lock-safe queues, keeping capture, detection, telemetry and analytics from blocking each other.",
+      "Implemented event-driven telemetry, session analytics and an FSM-based macOS lockout mechanism for sustained distraction.",
+    ],
+    stack: ["Python", "YOLOv8n", "OpenCV", "MediaPipe", "Flask-SocketIO"],
+    metrics: [
+      { value: "97.2%", label: "distraction recall", note: "Measured on manually labelled webcam recordings." },
+      { value: "<30 ms", label: "end-to-end inference latency" },
+      {
+        value: "93%",
+        label: "fewer frames when idle",
+        note: "Inference sampling dropped from 5 FPS to roughly 0.33 FPS during idle periods.",
+      },
+    ],
+    link: "https://github.com/VanshikaLud04/focus-lock",
+    diagram: "focus-lock",
+    featured: true,
+  },
+  {
+    index: "04",
+    slug: "numpy-neural-net",
+    name: "NumPy Neural Network",
+    kicker: "Field note / learning in public",
+    tagline: "A multilayer perceptron with no framework hiding the maths.",
+    problem:
+      "Calling model.fit() teaches very little about what a network is actually doing. This experiment rebuilds the whole loop — forward pass, backpropagation, gradient descent — as raw matrix operations.",
+    approach: [
+      "Implemented a fully connected MLP in pure Python and NumPy: input 64 → hidden 16 with ReLU → output 10 with softmax.",
+      "Wrote cross-entropy loss and SGD by hand, without PyTorch, TensorFlow or an autograd library.",
+      "Trained for 1,000 epochs on the sklearn digits dataset with an 80/20 train–test split.",
+    ],
+    stack: ["Python 3", "NumPy", "Linear algebra", "scikit-learn"],
+    metrics: [
+      { value: "93.61%", label: "test accuracy", note: "sklearn digits dataset, 1,000 epochs." },
+      { value: "2.30 → 0.18", label: "training loss" },
+    ],
+    link: "https://github.com/VanshikaLud04/numpy-neural-net",
+    diagram: "numpy",
+    featured: false,
+  },
 ];
+
+export const about = {
+  lede: "I am an Electrical Engineering undergraduate at NIT Jamshedpur, and I build software the way I was trained to read circuits: find the current path, measure the load, remove the bottleneck.",
+  body: [
+    "My work sits in backend engineering and distributed systems — asynchronous pipelines, queues, concurrency, caches and the unglamorous correctness questions underneath them. I care about systems that behave predictably when a hundred requests arrive at once, not only when the demo runs once.",
+    "Alongside that, I build LLM infrastructure: gateways that enforce budgets, retrieval frameworks that make evaluation reproducible, and tooling that treats model calls as an engineering resource with latency, cost and failure modes.",
+    "I am most useful where the problem is still a diagram on paper: unclear boundaries, competing constraints, and a result that needs to be measured rather than asserted.",
+  ],
+  notes: [
+    { label: "Currently", value: "B.Tech Electrical Engineering, NIT Jamshedpur" },
+    { label: "Focus", value: "Backend · Distributed systems · LLM infrastructure" },
+    { label: "Approach", value: "Understand the failure mode before choosing the tool" },
+    { label: "Off the clock", value: "Coffee, cassettes, and side projects that never ship" },
+  ],
+};
 
 export const experience = [
   {
-    role: "Software Engineering Contributor (Open Source)",
+    role: "Open Source Software Engineering Contributor",
     org: "Cordum",
-    date: "Apr 2026",
-    link: { label: "Merged PR", url: "https://github.com/cordum-io/cordum-packs/pull/264" },
-    bullets: [
-      "Replaced synchronous HTTP policy checks with an asynchronous job pipeline, eliminating blocking policy evaluation from the execution path.",
-      "Developed <b>cordum-langchain-guard</b>, a Python sidecar service implementing asynchronous approval workflows for LLM policy evaluation.",
-      "Implemented deterministic 403 policy-denial handling and real-time execution routing, contributing to a merged pull request with <b>26/26</b> passing integration tests.",
+    date: "April 2026",
+    summary:
+      "Policy enforcement for agent execution, rebuilt around an asynchronous approval pipeline.",
+    points: [
+      "Redesigned policy enforcement by replacing synchronous HTTP checks with an asynchronous job pipeline, removing blocking evaluation from the execution path.",
+      "Developed cordum-langchain-guard, a Python sidecar service implementing asynchronous approval workflows for LLM policy evaluation.",
+      "Implemented deterministic 403 policy-denial handling and real-time execution routing.",
+      "Contributed to a merged pull request with 26/26 passing integration tests.",
     ],
+    proof: { value: "26/26", label: "integration tests passing" },
+    link: { label: "Merged pull request", url: "https://github.com/cordum-io/cordum-packs/pull/264" },
   },
   {
     role: "Research Intern",
     org: "NIT Jamshedpur & IIT Guwahati",
-    date: "Jun 2025 – Apr 2026",
-    link: { label: "Appointment Letter", url: "https://drive.google.com/file/d/1z5axLIsBYDNrZiSYIq-uQ7fEEPqZg0AX/view?usp=sharing" },
-    bullets: [
-      "Developed <b>20+</b> Python/C++ simulation pipelines for ArduSub ROV/AUV testing within the ArduPilot ecosystem.",
-      "Integrated OpenCV-based vision modules into ArduPilot simulation pipelines for underwater feature tracking.",
-      "Validated simulation outputs through iterative experimentation with researchers from NIT Jamshedpur and IIT Guwahati, improving the reliability of underwater autonomy experiments.",
+    date: "June 2025 — April 2026",
+    summary:
+      "Simulation infrastructure for underwater autonomy experiments in the ArduPilot ecosystem.",
+    points: [
+      "Developed and validated 20+ Python and C++ simulation pipelines for ArduSub ROV/AUV testing.",
+      "Integrated OpenCV vision modules into the simulation stack for underwater feature tracking.",
+      "Integrated ArduPilot SITL environments to simulate hardware telemetry without physical vehicles.",
+      "Improved testing reliability and supported low-latency autonomy experimentation with researchers across both institutions.",
     ],
-  },
-];
-
-export const projects = [
-  {
-    id: "FILE_01",
-    slug: "llm-cost-guard",
-    title: "LLM Cost Guard",
-    subtitle: "Distributed API Cost Middleware",
-    stack: ["FastAPI", "PostgreSQL", "Redis", "Celery", "RabbitMQ", "Docker"],
-    metrics: ["7,100+ RPS", "Atomic Token Reservation"],
-    link: "https://github.com/VanshikaLud04/llm-cost-guard",
-    bullets: [
-      "Built a production-style AI Gateway for centralizing policy enforcement, intelligent provider routing, and token budget management across multiple LLM providers.",
-      "Scaled request handling through asynchronous task queues (RabbitMQ/Celery), isolating latency-sensitive API paths from persistence workloads, and defined a common provider interface enabling pluggable routing across OpenAI, Anthropic, and Groq.",
-      "Guaranteed atomic token reservation before provider invocation using Redis to prevent double charging during concurrent requests, alongside integration tests validating policy enforcement under <b>7,100+</b> concurrent requests."
-    ],
-  },
-  {
-    id: "FILE_02",
-    slug: "ragos",
-    title: "RAGOS",
-    subtitle: "RAG Experimentation & Optimization Platform",
-    stack: ["Python", "FastAPI", "PostgreSQL", "ChromaDB", "LiteLLM", "Docker", "AsyncIO"],
-    metrics: ["100+ configurations", "Pareto-frontier selection"],
-    link: "https://github.com/VanshikaLud04/ragos",
-    bullets: [
-      "Built a framework-agnostic experimentation and optimization platform for Retrieval-Augmented Generation (RAG), enabling automated evaluation and optimization of retrieval pipelines under production constraints.",
-      "Implemented constraint-aware Random Search to optimize RAG pipelines (chunking, retrieval, generation) under latency and cost constraints, evaluating <b>100+</b> configurations.",
-      "Implemented async experiment orchestration with automated evaluation, LiteLLM token cost profiling, and Pareto-frontier pipeline selection.",
-      "Designed a plugin-based architecture enabling new retrievers, embedders, generators, and evaluators without modifying the core optimization engine."
-    ],
-  },
-  {
-    id: "FILE_03",
-    slug: "focus-lock",
-    title: "Focus Lock",
-    subtitle: "OS-Level Productivity Tracker",
-    stack: ["Python", "YOLOv8", "OpenCV", "MediaPipe", "Flask", "WebSockets", "SQLite"],
-    metrics: ["97.2% Recall", "<30ms latency", "93% CPU reduction"],
-    link: "https://github.com/VanshikaLud04/focus-lock",
-    bullets: [
-      "Developed a privacy-first Edge AI analytics platform performing on-device distraction detection with <b>97.2%</b> recall and <b>&lt;30 ms</b> inference latency.",
-      "Designed an event-driven producer-consumer pipeline separating capture, inference, telemetry, and analytics using lock-safe asynchronous queues and an in-memory EventBus.",
-      "Guaranteed non-blocking inference by isolating analytics from the critical path, and applied Shannon entropy to dynamically adapt inference frames based on motion, slashing system CPU consumption by <b>93%</b>."
-    ],
-  },
-  {
-    id: "FILE_04",
-    slug: "numpy-neural-net",
-    title: "NumPy Neural Network",
-    subtitle: "From Scratch — No PyTorch, No TensorFlow, No model.fit()",
-    stack: ["Python 3", "NumPy", "Linear Algebra", "sklearn"],
-    metrics: ["93.61% accuracy", "Loss: 2.30 → 0.18", "1000 epochs"],
-    link: "https://github.com/VanshikaLud04/numpy-neural-net",
-    bullets: [
-      "A fully connected Multilayer Perceptron (MLP) implemented purely in Python and NumPy — no PyTorch, no TensorFlow, no model.fit().",
-      "Built to demonstrate a ground-up understanding of how neural networks actually work: forward pass, backpropagation, and gradient descent implemented as raw matrix operations.",
-      "Architecture: Input (64) → Hidden (16, ReLU) → Output (10, Softmax). Loss: Cross-entropy. Optimizer: SGD.",
-      "Achieved <b>93.61%</b> accuracy on the sklearn digits dataset (1000 epochs, 80/20 train-test split).",
-      "Loss dropped from 2.30 → 0.18 over 1000 epochs, confirming the backprop implementation is perfectly stable."
-    ],
+    proof: { value: "20+", label: "simulation pipelines built" },
+    link: {
+      label: "Appointment letter",
+      url: "https://drive.google.com/file/d/1z5axLIsBYDNrZiSYIq-uQ7fEEPqZg0AX/view?usp=sharing",
+    },
   },
 ];
 
 export const education = [
   {
-    institution: "National Institute of Technology (NIT)",
-    degree: "B.Tech in Electrical Engineering",
-    detail: "CGPA: 7.57/10.0",
+    institution: "National Institute of Technology Jamshedpur",
+    degree: "B.Tech, Electrical Engineering",
+    detail: "Electrical engineering core, systems electives",
     date: "Expected May 2028",
     location: "Jamshedpur, India",
   },
   {
     institution: "Cambridge Court High School",
-    degree: "Intermediate (Class XII): 90% | Matriculation (Class X): 96.4%",
-    detail: "",
+    degree: "Class XII — 90% · Class X — 96.4%",
+    detail: "Science stream",
     date: "Completed 2023",
     location: "Jaipur, India",
   },
@@ -125,15 +230,57 @@ export const education = [
 
 export const achievements = [
   {
-    title: "National Finalist, MeitY SWAYAAN Challenge",
-    description: "Served as Core Vision Engineer; architected a YOLO-based computer vision pipeline for an autonomous drone attaining <b>85%</b> detection accuracy.",
+    label: "National Finalist",
+    event: "MeitY SWAYAAN Challenge",
+    detail: "Architected the computer vision pipeline for an autonomous drone using YOLO, reaching 85% detection accuracy.",
+    figure: "85%",
+    figureLabel: "detection accuracy",
   },
   {
-    title: "Top 30, HackOdisha 2025",
-    description: "Ranked among the top 30 out of <b>441</b> projects for VeriChain, a blockchain-based academic credential verification platform.",
+    label: "Top 30",
+    event: "HackOdisha 2025",
+    detail: "Ranked among the top 30 of 441 projects for VeriChain, a Java and blockchain-based academic credential verification platform.",
+    figure: "30 / 441",
+    figureLabel: "projects shortlisted",
   },
   {
-    title: "2nd Position, ElectroHack'25",
-    description: "Secured 2nd place among <b>200+</b> participants for designing an integrated hardware-software solution.",
+    label: "2nd Position",
+    event: "ElectroHack '25",
+    detail: "Placed second among more than 200 participants with an integrated hardware–software solution.",
+    figure: "2nd",
+    figureLabel: "among 200+ participants",
+  },
+];
+
+export const skillGroups = [
+  {
+    title: "Languages",
+    note: "The substrate",
+    items: ["Python", "C++", "C", "SQL", "JavaScript"],
+  },
+  {
+    title: "Distributed Systems & Backend",
+    note: "Where the load lands",
+    items: ["AsyncIO", "Concurrency", "Event-Driven Architecture", "FastAPI", "REST APIs", "Celery", "RabbitMQ"],
+  },
+  {
+    title: "Infrastructure & Cloud",
+    note: "How it ships",
+    items: ["Docker", "Kubernetes", "AWS", "OpenTelemetry"],
+  },
+  {
+    title: "Databases & Caching",
+    note: "State, held carefully",
+    items: ["PostgreSQL", "Redis", "SQLite", "pgvector", "ChromaDB"],
+  },
+  {
+    title: "LLM Systems",
+    note: "Intelligence as infrastructure",
+    items: ["LiteLLM", "RAG", "LLM Evaluation", "Vector Search", "Information Retrieval"],
+  },
+  {
+    title: "Software Engineering",
+    note: "The discipline",
+    items: ["System Design", "OOP", "Git", "GitHub Actions", "Linux"],
   },
 ];
