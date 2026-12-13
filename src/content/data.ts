@@ -215,7 +215,7 @@ export const education = [
   {
     institution: "National Institute of Technology Jamshedpur",
     degree: "B.Tech, Electrical Engineering",
-    detail: "Electrical engineering core, systems electives",
+    detail: "Core electrical, systems electives",
     date: "Expected May 2028",
     location: "Jamshedpur, India",
   },

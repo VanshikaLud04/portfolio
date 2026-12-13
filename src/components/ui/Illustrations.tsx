@@ -36,7 +36,7 @@ export const Cassette: React.FC<
       stroke="none"
       style={{ font: "600 11px var(--font-mono)", letterSpacing: "0.24em" }}
     >
-      SIDE A
+      SIDE B
     </text>
     <text
       x="376"

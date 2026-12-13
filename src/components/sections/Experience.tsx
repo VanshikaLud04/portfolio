@@ -49,7 +49,7 @@ const Experience: React.FC = () => {
                   <li className="group relative border-t border-espresso/15 py-8 first:border-t-0 first:pt-0 sm:py-10">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                       <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-accent">
-                        {String(index + 1).padStart(2, "0")} — {entry.date}
+                        {String(index + 1).padStart(2, "0")} / {entry.date}
                       </span>
                       <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-espresso/70">
                         {entry.org}
