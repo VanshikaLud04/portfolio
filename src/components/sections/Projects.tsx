@@ -17,7 +17,7 @@ const ProjectBlock: React.FC<{
   const stages = project.diagram === "cost-guard"
     ? ["Request", "Reserve", "Provider", "Persist"]
     : project.diagram === "ragbench"
-      ? ["Query", "Hybrid", "Generate", "Judge"]
+      ? ["Config", "Search", "Evaluate", "Pareto"]
       : project.diagram === "focus-lock"
         ? ["Capture", "Gate", "Detect", "Respond"]
         : ["Input 64", "ReLU 16", "Softmax 10", "SGD"];

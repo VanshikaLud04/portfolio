@@ -48,18 +48,19 @@
 - Adaptive sampling engine using frame-difference entropy — **93% reduction** in CPU overhead during idle states.
 - Redis-backed idempotency caching layer (~2ms overhead) for session state integrity across UI transitions.
 
-### RAGOS — Full-Stack RAG Platform
-*React, Node.js, FastAPI, MongoDB, ChromaDB* · [Source Code](https://github.com/VanshikaLud04/Rag-bench)
-- Full-stack app for benchmarking multiple LLMs.
-- Improved generation faithfulness from **69.6% to 92.5%** via Hybrid Search (dense embeddings + sparse BM25) and an automated LLM-as-a-judge retry mechanism.
-- Custom evaluation engine benchmarking context precision, recall, and answer relevancy across local and cloud models.
+### RAGOS — AutoML for RAG Pipelines
+*Python, FastAPI, PostgreSQL, ChromaDB, LiteLLM, Docker, AsyncIO* · [Source Code](https://github.com/VanshikaLud04/Rag-bench)
+- Framework-agnostic experimentation and optimization platform for Retrieval-Augmented Generation.
+- Constraint-aware Random Search optimizes chunking, retrieval and generation under latency and cost constraints, evaluating 100+ configurations.
+- Async experiment orchestration with automated evaluation, LiteLLM token-cost profiling and Pareto-frontier pipeline selection.
+- Plugin-based architecture: new retrievers, embedders, generators and evaluators added without touching the core engine.
 
 ### Vectorized Neural Network from Scratch
 *Python, NumPy, Linear Algebra* · [Source Code](https://github.com/VanshikaLud04/numpy-neural-net)
 - 3-layer MLP built from first principles — forward pass and backpropagation derived via matrix calculus (**93.6% accuracy**).
 
 ## Education
-- **National Institute of Technology Jamshedpur** — B.Tech, Electrical Engineering · CGPA 7.57/10.0 · Expected 2028
+- **National Institute of Technology Jamshedpur** — B.Tech, Electrical Engineering · CGPA 7.72/10.0 · Expected 2028
 - **Cambridge Court High School**, Jaipur — Class XII: 90% · Class X: 96.4% (2020–2023)
 
 ## Achievements
